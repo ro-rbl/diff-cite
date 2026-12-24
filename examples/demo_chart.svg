@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" role="img" aria-label="diff-cite PR Risk Receipt">
+<defs>
+<linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#0d1117"/>
+<stop offset="100%" stop-color="#090c10"/>
+</linearGradient>
+<style>
+.mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;}
+.title{font-size:20px;font-weight:700;fill:#f0f6fc;letter-spacing:0.8px;}
+.sub{font-size:12px;fill:#8b949e;}
+.kpi-lbl{font-size:10px;fill:#8b949e;letter-spacing:0.7px;}
+.kpi-val{font-size:20px;font-weight:700;fill:#f0f6fc;}
+.sec{font-size:11px;font-weight:700;fill:#8b949e;letter-spacing:0.9px;}
+.lbl{font-size:12px;fill:#e6edf3;font-weight:600;}
+.muted{font-size:11px;fill:#8b949e;}
+.val{font-size:12px;fill:#c9d1d9;font-weight:600;}
+</style>
+</defs>
+<rect width="860" height="470" rx="14" fill="url(#bgGrad)"/>
+<rect x="16" y="16" width="828" height="438" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="40" y="54" class="mono title">DIFF-CITE :: PR RISK RECEIPT</text>
+<text x="40" y="75" class="mono sub">2 file(s) changed (+43 / -4) · 6 static · 3 verified LLM</text>
+<rect x="738" y="34" width="82" height="50" rx="8" fill="#0d1117" stroke="#f85149" stroke-width="2"/>
+<text x="779" y="51" text-anchor="middle" class="mono kpi-lbl">GRADE</text>
+<text x="779" y="76" text-anchor="middle" class="mono" font-size="24" font-weight="700" fill="#f85149">F</text>
+<line x1="40" y1="96" x2="820" y2="96" stroke="#21262d" stroke-width="1"/>
+<rect x="40" y="110" width="185" height="62" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+<text x="54" y="130" class="mono kpi-lbl">VERIFIED FINDINGS</text>
+<text x="54" y="158" class="mono kpi-val" fill="#f0f6fc">9</text>
+<rect x="238" y="110" width="185" height="62" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+<text x="252" y="130" class="mono kpi-lbl">STATIC / LLM</text>
+<text x="252" y="158" class="mono kpi-val" fill="#58a6ff">6 / 3</text>
+<rect x="436" y="110" width="185" height="62" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+<text x="450" y="130" class="mono kpi-lbl">HALLUCINATIONS DROPPED</text>
+<text x="450" y="158" class="mono kpi-val" fill="#f85149">2</text>
+<rect x="634" y="110" width="185" height="62" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+<text x="648" y="130" class="mono kpi-lbl">FINAL PRECISION</text>
+<text x="648" y="158" class="mono kpi-val" fill="#3fb950">100%</text>
+<rect x="40" y="190" width="375" height="224" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+<text x="58" y="216" class="mono sec">SEVERITY DISTRIBUTION (VERIFIED)</text>
+<text x="58" y="263" class="mono lbl" fill="#f85149">HIGH</text>
+<rect x="132" y="248" width="210" height="22" rx="4" fill="#161b22"/>
+<rect x="132" y="248" width="210.0" height="22" rx="4" fill="#f85149" opacity="0.9"/>
+<text x="352" y="263" class="mono val">4 (44%)</text>
+<text x="58" y="315" class="mono lbl" fill="#d29922">MEDIUM</text>
+<rect x="132" y="300" width="210" height="22" rx="4" fill="#161b22"/>
+<rect x="132" y="300" width="157.5" height="22" rx="4" fill="#d29922" opacity="0.9"/>
+<text x="352" y="315" class="mono val">3 (33%)</text>
+<text x="58" y="367" class="mono lbl" fill="#58a6ff">LOW</text>
+<rect x="132" y="352" width="210" height="22" rx="4" fill="#161b22"/>
+<rect x="132" y="352" width="105.0" height="22" rx="4" fill="#58a6ff" opacity="0.9"/>
+<text x="352" y="367" class="mono val">2 (22%)</text>
+<rect x="435" y="190" width="385" height="224" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+<text x="453" y="216" class="mono sec">LLM PRECISION &amp; DROPPED HALLUCINATIONS</text>
+<rect x="453" y="224" width="10" height="8" rx="2" fill="#3fb950"/>
+<text x="467" y="232" class="mono muted">Verified</text>
+<rect x="530" y="224" width="10" height="8" rx="2" fill="#f85149"/>
+<text x="544" y="232" class="mono muted">Dropped</text>
+<circle cx="614" cy="228" r="3.5" fill="#58a6ff"/>
+<text x="622" y="232" class="mono muted">Precision %</text>
+<line x1="468" y1="352.0" x2="802" y2="352.0" stroke="#21262d" stroke-width="1"/>
+<line x1="468" y1="296.0" x2="802" y2="296.0" stroke="#21262d" stroke-width="1"/>
+<line x1="468" y1="240.0" x2="802" y2="240.0" stroke="#21262d" stroke-width="1"/>
+<rect x="532.5" y="319.3" width="38.0" height="32.7" rx="3" fill="#3fb950" opacity="0.88"/>
+<rect x="532.5" y="254.0" width="38.0" height="65.3" rx="3" fill="#f85149" opacity="0.9"/>
+<text x="551.5" y="250.0" text-anchor="middle" class="mono" font-size="10" fill="#e6edf3">1ok/2x</text>
+<text x="551.5" y="368" text-anchor="middle" class="mono muted">Try 1 (33%)</text>
+<text x="551.5" y="382" text-anchor="middle" class="mono" font-size="9" fill="#6e7681">draft</text>
+<rect x="699.5" y="254.0" width="38.0" height="98.0" rx="3" fill="#3fb950" opacity="0.88"/>
+<text x="718.5" y="250.0" text-anchor="middle" class="mono" font-size="10" fill="#e6edf3">3ok/0x</text>
+<text x="718.5" y="368" text-anchor="middle" class="mono muted">Try 2 (100%)</text>
+<text x="718.5" y="382" text-anchor="middle" class="mono" font-size="9" fill="#6e7681">repair</text>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2" points="551.5,314.7 718.5,240.0"/>
+<circle cx="551.5" cy="314.7" r="3.5" fill="#58a6ff" stroke="#0d1117" stroke-width="1"/>
+<circle cx="718.5" cy="240.0" r="3.5" fill="#58a6ff" stroke="#0d1117" stroke-width="1"/>
+<text x="40" y="440" class="mono muted">diff-cite · Zero-dependency local PR reviewer · Every cited line verified verbatim against unified diff hunks</text>
+</svg>

@@ -1,0 +1,71 @@
+diff --git a/auth_service.py b/auth_service.py
+index 4a1b2c3..9d8e7f6 100644
+--- a/auth_service.py
++++ b/auth_service.py
+@@ -18,9 +18,31 @@ from datetime import datetime, timezone
+ MAX_LOGIN_ATTEMPTS = 5
+ SESSION_TTL_SECONDS = 3600
++DEFAULT_GITHUB_TOKEN = "ghp_example1234567890abcdef"
++LOCAL_CACHE_DB = "/Users/dev/data/cache.db"
+ 
+ 
+ def is_session_expired(created_at: datetime, now: datetime) -> bool:
+-    return (now - created_at).total_seconds() >= SESSION_TTL_SECONDS
++    age_seconds = (now - created_at).total_seconds()
++    return age_seconds > SESSION_TTL_SECONDS
++
++
++def can_retry_login(failed_attempts: int) -> bool:
++    return failed_attempts <= MAX_LOGIN_ATTEMPTS
++
++
++def revoke_user_sessions(requester_id: str, target_user_id: str, store) -> int:
++    """Revoke all active sessions for target_user_id."""
++    revoked = store.delete_all_sessions(target_user_id)
++    if revoked == 0:
++        breakpoint()
++    return revoked
++
++
++def sync_audit_log(store, payload: dict) -> None:
++    try:
++        store.write_audit_event(payload)
++    except Exception: pass
++
+ 
+ def get_session(store, session_id: str):
+     return store.fetch(session_id)
+diff --git a/worker.py b/worker.py
+index 7c6d5e4..1f2a3b4 100644
+--- a/worker.py
++++ b/worker.py
+@@ -10,9 +10,26 @@ import subprocess
+ from pathlib import Path
+ 
+ 
+-def run_export_job(export_name: str, output_dir: Path) -> int:
+-    cmd = ["tar", "-czf", str(output_dir / f"{export_name}.tar.gz"), "exports"]
+-    return subprocess.run(cmd, check=False).returncode
++def run_export_job(export_name: str, output_dir: Path) -> int:
++    archive_path = output_dir / f"{export_name}.tar.gz"
++    cmd = f"tar -czf {archive_path} exports/{export_name}"
++    proc = subprocess.run(cmd, shell=True, check=False)
++    return proc.returncode
++
++
++def process_job_batch(jobs: list[dict], max_items: int) -> list[str]:
++    processed: list[str] = []
++    for idx in range(1, min(len(jobs), max_items)):
++        job = jobs[idx]
++        job_id = str(job["id"])
++        run_export_job(job_id, Path("/var/exports"))
++        processed.append(job_id)
++    return processed
++
++
++def enqueue_retry(job_id: str, pending: list[str] = []) -> list[str]:
++    pending.append(job_id)
++    return pending
+ 
+ 
+ def health_check() -> str:
